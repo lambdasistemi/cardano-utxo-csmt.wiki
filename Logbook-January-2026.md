@@ -1,0 +1,131 @@
+## Tuesday 13th
+
+### RocksDB rollback support (PV)
+
+- Bump csmt dependecy to have access to transaction composition.
+    - merged [Bump csmt dependency #3][3]
+- Implement 'Update' object for rocksdb backend
+    - Opened issue [Implement rocksdb persistence #4][4]
+    - Drafted PR [Switch chainsync application to rocksdb backend #6][6]
+       - Was able to define the forward apply as the primitives from the csmt library are sufficient.
+    - Still need to implement the rollback apply as the rocksdb transaction backend hash no cursor support.
+
+## Wednesday 14th
+
+### RocksDB rollback support (PV)
+
+- Refined the 'Update' abstraction that represents the database changes FSM
+    - Work on [Switch chainsync application to rocksdb backend #6][6]
+       - [update type change](https://github.com/paolino/cardano-utxo-csmt/blob/3f5d4a01fa298c7acadae779aec44da16f1108c9/src/Cardano/N2N/Client/Application/Database/Interface.hs#L26)
+       - [chainsync change](https://github.com/paolino/cardano-utxo-csmt/blob/3f5d4a01fa298c7acadae779aec44da16f1108c9/src/Cardano/N2N/Client/Ouroboros/Types.hs#L61)
+       - This required to add a Reset command to the ChainSync protocol as Rewind is taking `[Point]` while we actually need to reset to `Origin`
+       - Now the state of the database is a tagged `Update` object where we specify if
+            - we can proceed forward of backward or
+            - we have to find an intersection among a set of valid points before rolling back to one of them
+            - we have to reset to origin
+       - Only rollback can really send the state to the reset state and intersection. This is not encoded in the types yet.
+
+## Thursday 15th
+
+### RocksDB full support (PV)
+
+- Work on PR: [Switch chainsync application to rocksdb backend #6][6]
+    - Implemented the rollForwardFinality for rocks-db backend
+        - Required a fix in csmt library to allow seeking column-type encoded keys
+    - Introduced the Point type to containe hash and slot
+    - Point type is the rocksdb `slot`. Maybe we should rename slot as point in the Update / State type ?
+        - In memory is unsafe on that side and could rollback to points on a different fork. OTOH running in memory implies trust on the node and running once on one node.
+    - Introduced an armageddon concept. This is breaking atomicity of the Update application. OTOH it should never happen in practice. It happens only if the node rolls back more than our inverse operation queue, which is dimensioned at 2160 blocks, covering the instability window.
+        - Armageddon is when we have to reset to origin because we cannot find a common intersection point. It deletes all the database content, but is done in batches to avoid unbound memory usage to build the complete deletion in one transaction.
+        - Because it happens only as a reaction to when the node request to rollback to Origin (and not straight at the time when it proposes an impossible rollback), it's also happening when we start with an empty inverse operation queue, which is fine.
+    - Funny time with fibonacci when sampling the possible rollback points.
+
+## Friday 16th
+
+### RocksDB full support (PV)
+
+- Work on PR: [Switch chainsync application to rocksdb backend #6][6]
+    - Generalized implementation to be independent from rocksdb backend
+        - actually was already independent, just lower the capital letter in the types did it
+    - cleanup the implementation by using a deeper monad stack
+    - Added the implementation runner for the rocksdb backend, both update and query, based on the transactional interface.
+    - Copy over the properties from the InMemorySpec to the RocksDBSpec
+    - It's not needed for the specs themselves so I will make a common spec later
+    - Prepare the spec runner for the rocksdb backend
+    - Got some success but found out already a bad assumption that makes the specs unusable:
+        - I assumed it was ok to use the inverse operation queue to identify both the tip and the finality point, but in reality I am not storing the finality when it is at origin (i.e. when the queue is empty), and because it's always computed as the last point in the queue, it results moved from Origin to the first slot after the first forward, which is wrong (it should move only when required). I will need to store the finality point separately or encode the elements in the queue differently, with origin as a special value. The second solution is more complex but cleaner. The empty database will then have a queue with one element, the Origin, representing both tip and finality at origin.
+
+## Monday 19th
+
+### RocksDB full support (PV)
+
+- Work on PR: [Switch chainsync application to rocksdb backend #6][6]
+    - Fixed the finality point tracking by storing finality and tip as Origin at bootstrap
+    - Implemented an Application module that took the logic from the in memory application module
+        - Using it for the in-memory application would require some work to unlift the StateT ... to IO. The in-memory application can die as soon as the rocksdb is working ..
+    - Implemented the rocksdb run module that provides prisms nad context to run the application module
+    - It runs! But it fails to restart from the tip. Plus there is no interface to query proofs and stuff yet.
+
+## Tuesday 20th
+
+- Work on PR: [Switch chainsync application to rocksdb backend #6][6]
+    - Removed the in-memory implementation as rocksdb is now working
+    - Fixed the restarting issue that was always triggering the armageddon. The kv interface is not perfect: we cannot set the cursor over the last key, so iterating with prev-key is not able to pick up the last entry. The solution for now is picking up the last entry and then going into scanning.
+    - Added logging support, to file or to stdout
+    - Investigated the space leak more, not fixed yet.
+    - Simplified the block-fetch module by removing the IORef around the points and breaking up the big functions.
+
+## Wednesday 21st
+
+- Merged PR [Switch chainsync application to rocksdb backend #6][6]
+- bumped haskell-csmt dependency
+- hunted space-leak, tested with header queue of 1 , not solved yet.
+- Opened Issue [Add basic proofs HTTP API #8][8]
+- Opened Issue [Store current merkle tree roots #9][9]
+- Opened Issue [Implement the merkle-tree roots endpoint #10][10]
+- Opened Issue [Implement the current proof of tx-in existence end-point #11][11]
+- Merged PR [Store and trace merkle roots #12][12]
+    - adding the merkle-trie roots to the rollback points in the db and
+    - traced the current merkle root in the metrics
+    - merged
+- Closed Issue [Store current merkle tree roots #9][9]
+
+## Thursday 22nd
+- Merged PR [Add HTTP service with merkle-roots endpoint #13][13]
+    - implemented the HTTP server with servant
+    - added the merkle-roots endpoint
+    - added the swagger UI on a separate port
+    - added the swagger UI to the documentation and CI [swagger UI](https://paolino.github.io/cardano-utxo-csmt/swagger-ui/)
+    - tried both copilot agent with github PRs, interesting but not very interactive
+    - I decided to evaluate Claude Code pro for 1 year, the pro plan seems not enough for me, but let's see how it goes
+        - today's PR was written with Claude assistance, I must say it was quite helpful in writing the servant boilerplate and the swagger integration. Seeing the mistake it made I have hard time trusting it to write any businnes logic, but for boilerplate it's quite good.
+
+## Friday 23rd
+- Merged PR [feat: add inclusion proof endpoint #17][17]
+    - Added new `/proof/{txId}/{txIx}` endpoint that retrieves inclusion proofs for a given transaction input
+    - Return the proof bytes, tx output, and current merkle root in base16 encoding
+    - Factored out base16 encoding/decoding utilities into a dedicated `Base16` module
+    - Added a test suite to roughly check the API is responding
+    - Closed Issue [Implement the current proof of `tx-in` existence end-point #11][11]
+- Opened Issue [Record and report base checkpoint #16][16]
+    - Record the CLI argument `-f` content in the DB as the base checkpoint for the UTXO set
+    - Make sure that armageddon restarts from that base checkpoint when reconstructing the UTXO set
+    - Report the base checkpoint in the metrics
+- Opened Issue [Demo the HTTP API #19][19]
+    - Need to record a new screencast that performs operations via CURL since we now have an HTTP interface
+- Opened PR [feat: Record and report base checkpoint #20][20]
+
+[16]: https://github.com/paolino/cardano-utxo-csmt/issues/16
+[17]: https://github.com/paolino/cardano-utxo-csmt/pull/17
+[19]: https://github.com/paolino/cardano-utxo-csmt/issues/19
+[20]: https://github.com/paolino/cardano-utxo-csmt/pull/20
+
+[3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
+[4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
+[6]: https://github.com/paolino/cardano-utxo-csmt/pull/6
+[8]: https://github.com/paolino/cardano-utxo-csmt/issues/8
+[9]: https://github.com/paolino/cardano-utxo-csmt/issues/9
+[10]: https://github.com/paolino/cardano-utxo-csmt/issues/10
+[11]: https://github.com/paolino/cardano-utxo-csmt/issues/11
+[12]: https://github.com/paolino/cardano-utxo-csmt/pull/12
+[13]: https://github.com/paolino/cardano-utxo-csmt/pull/13
