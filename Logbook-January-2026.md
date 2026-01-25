@@ -115,6 +115,58 @@
     - Need to record a new screencast that performs operations via CURL since we now have an HTTP interface
 - Opened PR [feat: Record and report base checkpoint #20][20]
 
+## Saturday 24th
+
+### Base checkpoint and code quality (PV)
+
+- Merged PR [feat: Record and report base checkpoint #20][20]
+    - Added ConfigCol column family to store configuration data
+    - Implemented base checkpoint persistence and retrieval
+    - Extended metrics with baseCheckpoint field exposed via HTTP API
+    - Refactored application function signature for clarity
+- Closed Issue [Record and report base checkpoint #16][16]
+- Merged PR [chore: bump haskell-csmt and add rocksdb-kv-transactions dependency #21][21]
+    - Updated haskell-csmt to latest commit with improved documentation
+    - Added rocksdb-kv-transactions as separate source-repository-package
+    - Fixed API change: `mkCols` → `fromList`
+- Merged PR [chore: improve code quality and documentation #22][22]
+    - Added module-level Haddock documentation to 10 key modules
+    - Expanded mkdocs with getting-started and architecture pages
+    - Improved README with overview, features, quick start
+    - Fixed justfile to use `find` for consistent `.hs` file scanning
+
+## Sunday 25th
+
+### Mithril integration for fast bootstrapping (PV)
+
+- Opened Issue [Use Mithril for fast UTxO database bootstrapping #23][23]
+    - Plan to use Mithril certified snapshots to reduce bootstrap time from days to hours
+    - Defined three phases: Infrastructure, UTxO Extraction, Integration
+- Merged PR [feat: add Mithril integration for fast bootstrapping #24][24] (Phase 1)
+    - Added Mithril.Client module for aggregator API interaction
+    - Added Mithril.Options module for CLI parsing with OptEnvConf
+    - Added Mithril.Import module for import orchestration
+    - E2E tests verifying connection to preview, preprod, and mainnet aggregators
+- Merged PR [feat: add Mithril UTxO extraction infrastructure #25][25] (Phase 2)
+    - Extract UTxOs from ledger state `tvar` file (InMemory backing store format)
+    - Convert MemPack encoding to CBOR for chain sync compatibility
+    - Added `--mithril-bootstrap-only` flag to exit after import
+    - HTTP-based snapshot download (no mithril-client CLI required)
+- Merged PR [feat: Mithril UTxO extraction and bootstrap-only mode #27][27]
+    - Verify TxIn/TxOut MemPack decoding in E2E tests
+    - Updated documentation with working extraction status
+- Merged PR [feat: add extract-utxos utility and golden file import tests #28][28]
+    - Add `extract-utxos` executable for extracting UTxOs from Mithril snapshots to golden files
+    - Add ImportSpec tests with 1000 UTxOs golden file from preview network
+
+[21]: https://github.com/paolino/cardano-utxo-csmt/pull/21
+[22]: https://github.com/paolino/cardano-utxo-csmt/pull/22
+[23]: https://github.com/paolino/cardano-utxo-csmt/issues/23
+[24]: https://github.com/paolino/cardano-utxo-csmt/pull/24
+[25]: https://github.com/paolino/cardano-utxo-csmt/pull/25
+[27]: https://github.com/paolino/cardano-utxo-csmt/pull/27
+[28]: https://github.com/paolino/cardano-utxo-csmt/pull/28
+
 [16]: https://github.com/paolino/cardano-utxo-csmt/issues/16
 [17]: https://github.com/paolino/cardano-utxo-csmt/pull/17
 [19]: https://github.com/paolino/cardano-utxo-csmt/issues/19
