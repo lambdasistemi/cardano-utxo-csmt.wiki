@@ -159,7 +159,7 @@
     - Add `extract-utxos` executable for extracting UTxOs from Mithril snapshots to golden files
     - Add ImportSpec tests with 1000 UTxOs golden file from preview network
 
-## Sunday 26th
+## Monday 26th
 
 ### Mithril streaming and bootstrap improvements (PV)
 
