@@ -159,18 +159,24 @@
     - Add `extract-utxos` executable for extracting UTxOs from Mithril snapshots to golden files
     - Add ImportSpec tests with 1000 UTxOs golden file from preview network
 
-[21]: https://github.com/paolino/cardano-utxo-csmt/pull/21
-[22]: https://github.com/paolino/cardano-utxo-csmt/pull/22
-[23]: https://github.com/paolino/cardano-utxo-csmt/issues/23
-[24]: https://github.com/paolino/cardano-utxo-csmt/pull/24
-[25]: https://github.com/paolino/cardano-utxo-csmt/pull/25
-[27]: https://github.com/paolino/cardano-utxo-csmt/pull/27
-[28]: https://github.com/paolino/cardano-utxo-csmt/pull/28
+## Sunday 26th
 
-[16]: https://github.com/paolino/cardano-utxo-csmt/issues/16
-[17]: https://github.com/paolino/cardano-utxo-csmt/pull/17
-[19]: https://github.com/paolino/cardano-utxo-csmt/issues/19
-[20]: https://github.com/paolino/cardano-utxo-csmt/pull/20
+### Mithril streaming and bootstrap improvements (PV)
+
+- Opened Issue [Stream UTxOs from HTTP to disk during Mithril extraction #33][33]
+- Opened Issue [--mithril-bootstrap-only should imply --mithril-bootstrap #35][35]
+- Opened PR [feat: stream HTTP snapshot download to disk #36][36]
+    - Replaced `httpLbs` with streaming `withResponse` + `brRead`
+    - Memory stays constant (~141MB) during download instead of proportional to file size
+    - Tested with preview (405MB) and mainnet (2.8GB) - memory stayed flat
+- Opened PR [feat: skip block fetch until Mithril slot during bootstrap #37][37]
+    - Skip fetching blocks until reaching the Mithril snapshot slot during bootstrap
+    - Avoids unnecessary block processing when starting from Mithril snapshot
+- Opened PR [fix: --mithril-bootstrap-only implies --mithril-bootstrap #38][38]
+    - `--mithril-bootstrap-only` now automatically enables Mithril bootstrap
+    - No need to specify both flags anymore
+- Started preview chainsync test with Mithril bootstrap
+    - Importing UTxOs at ~850/sec from Mithril snapshot
 
 [3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
 [4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
@@ -181,3 +187,19 @@
 [11]: https://github.com/paolino/cardano-utxo-csmt/issues/11
 [12]: https://github.com/paolino/cardano-utxo-csmt/pull/12
 [13]: https://github.com/paolino/cardano-utxo-csmt/pull/13
+[16]: https://github.com/paolino/cardano-utxo-csmt/issues/16
+[17]: https://github.com/paolino/cardano-utxo-csmt/pull/17
+[19]: https://github.com/paolino/cardano-utxo-csmt/issues/19
+[20]: https://github.com/paolino/cardano-utxo-csmt/pull/20
+[21]: https://github.com/paolino/cardano-utxo-csmt/pull/21
+[22]: https://github.com/paolino/cardano-utxo-csmt/pull/22
+[23]: https://github.com/paolino/cardano-utxo-csmt/issues/23
+[24]: https://github.com/paolino/cardano-utxo-csmt/pull/24
+[25]: https://github.com/paolino/cardano-utxo-csmt/pull/25
+[27]: https://github.com/paolino/cardano-utxo-csmt/pull/27
+[28]: https://github.com/paolino/cardano-utxo-csmt/pull/28
+[33]: https://github.com/paolino/cardano-utxo-csmt/issues/33
+[35]: https://github.com/paolino/cardano-utxo-csmt/issues/35
+[36]: https://github.com/paolino/cardano-utxo-csmt/pull/36
+[37]: https://github.com/paolino/cardano-utxo-csmt/pull/37
+[38]: https://github.com/paolino/cardano-utxo-csmt/pull/38
