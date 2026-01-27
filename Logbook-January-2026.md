@@ -179,6 +179,37 @@
 - Started preview chainsync test with Mithril bootstrap
     - Importing UTxOs at ~850/sec from Mithril snapshot
 
+## Tuesday 27th
+
+### API sync gating and streaming improvements (PV)
+
+- Merged PR [feat: add progress logging during chain sync #40][40]
+    - Log block processing every 1000 slots during chain synchronization
+    - Provides visibility after Mithril bootstrap completes
+    - Moved progress throttling from BlockFetch to tracer layer
+- Merged PR [feat: gate API with 503 until synced, add /ready endpoint #43][43]
+    - Gate `/merkle-roots` and `/proof/{txId}/{txIx}` endpoints with HTTP 503 until node is synced
+    - Add `/ready` endpoint for orchestration to check sync status
+    - Add `--sync-threshold` CLI option (default: 100 slots)
+    - Closed Issue [API should return 503 until node is synced #31][31]
+- Merged PR [feat: stream UTxOs from disk using incremental CBOR parsing #47][47]
+    - Refactor Mithril extraction to use true streaming with `deserialiseIncremental`
+    - Memory usage now O(chunk_size) instead of O(file_size)
+    - Preprod test: 3.8M UTxOs processed with only 5.9 MB max residency at 1.36M UTxOs/sec
+    - Closed Issue [Stream UTxOs from disk to database during import #34][34]
+- Closed Issue [Mithril bootstrap: scan headers to find block hash for checkpoint #32][32]
+- Closed Issue [Add basic proofs HTTP API #8][8]
+- Opened Issue [Validate node connection before Mithril bootstrap #41][41]
+- Opened Issue [Implement Mithril STM validation in Haskell #42][42] (experiment)
+- Opened Issue [FFI bindings to mithril-client Rust library #45][45] (experiment)
+- Opened Issue [Expose Mithril import progress via HTTP API #46][46]
+- Opened Issue [Use Mithril CLI to verify state snapshot #48][48]
+- Opened Issue [feat: add docker-compose setup for cardano-utxo-csmt #49][49]
+- Opened Issue [Expose extraction and header sync progress via HTTP metrics #51][51]
+- Opened Issue [Implement Ed25519 verification for ancillary-only downloads #52][52]
+- Opened Issue [Add unit tests for Mithril CLI options parser #54][54]
+- Opened Issue [Rename executable and remove cardano-cli dump restore #55][55]
+
 [3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
 [4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
 [6]: https://github.com/paolino/cardano-utxo-csmt/pull/6
@@ -205,3 +236,18 @@
 [36]: https://github.com/paolino/cardano-utxo-csmt/pull/36
 [37]: https://github.com/paolino/cardano-utxo-csmt/pull/37
 [38]: https://github.com/paolino/cardano-utxo-csmt/pull/38
+[40]: https://github.com/paolino/cardano-utxo-csmt/pull/40
+[41]: https://github.com/paolino/cardano-utxo-csmt/issues/41
+[42]: https://github.com/paolino/cardano-utxo-csmt/issues/42
+[43]: https://github.com/paolino/cardano-utxo-csmt/pull/43
+[45]: https://github.com/paolino/cardano-utxo-csmt/issues/45
+[46]: https://github.com/paolino/cardano-utxo-csmt/issues/46
+[47]: https://github.com/paolino/cardano-utxo-csmt/pull/47
+[48]: https://github.com/paolino/cardano-utxo-csmt/issues/48
+[49]: https://github.com/paolino/cardano-utxo-csmt/issues/49
+[31]: https://github.com/paolino/cardano-utxo-csmt/issues/31
+[34]: https://github.com/paolino/cardano-utxo-csmt/issues/34
+[51]: https://github.com/paolino/cardano-utxo-csmt/issues/51
+[52]: https://github.com/paolino/cardano-utxo-csmt/issues/52
+[54]: https://github.com/paolino/cardano-utxo-csmt/issues/54
+[55]: https://github.com/paolino/cardano-utxo-csmt/issues/55
