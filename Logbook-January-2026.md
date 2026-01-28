@@ -213,6 +213,18 @@
 - Opened Issue [Add unit tests for Mithril CLI options parser #54][54]
 - Opened Issue [Rename executable and remove cardano-cli dump restore #55][55]
 
+## Wednesday 28th
+
+### Documentation and planning (PV)
+
+- Merged PR [docs: fix confusing navigation structure #56][56]
+    - Home now points to index.md instead of slides
+    - Presentation moved to end of navigation
+- Opened Issue [Improve demo recording: full sync to tip, compressed to 30s #57][57]
+- Opened Issue [feat: implement non-mithril UTxO sync with era projection and change reduction #58][58]
+- Opened Issue [fix: docker image packages wrong executable #59][59]
+- Opened Issue [Simplify inclusion proof format (haskell-csmt dependency) #60][60] (experiment)
+
 [3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
 [4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
 [6]: https://github.com/paolino/cardano-utxo-csmt/pull/6
@@ -255,3 +267,8 @@
 [53]: https://github.com/paolino/cardano-utxo-csmt/pull/53
 [54]: https://github.com/paolino/cardano-utxo-csmt/issues/54
 [55]: https://github.com/paolino/cardano-utxo-csmt/issues/55
+[56]: https://github.com/paolino/cardano-utxo-csmt/pull/56
+[57]: https://github.com/paolino/cardano-utxo-csmt/issues/57
+[58]: https://github.com/paolino/cardano-utxo-csmt/issues/58
+[59]: https://github.com/paolino/cardano-utxo-csmt/issues/59
+[60]: https://github.com/paolino/cardano-utxo-csmt/issues/60
