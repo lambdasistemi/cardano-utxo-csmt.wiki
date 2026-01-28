@@ -225,6 +225,17 @@
 - Opened Issue [fix: docker image packages wrong executable #59][59]
 - Opened Issue [Simplify inclusion proof format (haskell-csmt dependency) #60][60] (experiment)
 
+### claude-settings updates (PV)
+
+- Added permissions: `git add`, nix subcommands, `curl`, `tar`, `zstd`, `xxd`, `stg`
+- Added CLAUDE.md guidelines:
+    - Clone repos locally instead of web search
+    - Mandatory checkpoint updates after investigations
+    - No Claude attribution in PRs/issues/commits
+    - Use stg for clean commit history
+- Created CHECKPOINT.md for session state tracking
+- Updated wiki logbooks for Jan 27th and 28th
+
 [3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
 [4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
 [6]: https://github.com/paolino/cardano-utxo-csmt/pull/6
