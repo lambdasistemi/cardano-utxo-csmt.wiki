@@ -225,6 +225,50 @@
 - Opened Issue [fix: docker image packages wrong executable #59][59]
 - Opened Issue [Simplify inclusion proof format (haskell-csmt dependency) #60][60] (experiment)
 
+### haskell-csmt dependency bump (PV)
+
+- Merged PR [Update generateInclusionProof API #62][62]
+    - Bumped haskell-csmt to `308d2232d9db8064698460e0aebc101dadbd6fe4`
+    - Fixed breaking API change: `generateInclusionProof` now returns `Maybe (v, ByteString)` instead of `Maybe ByteString`
+    - Added extra `Selector d k v` argument for KV column lookup
+    - Fixed `downloadSnapshotHttp` signature change (new tracer argument)
+    - Closed Issue [Update generateInclusionProof API #61][61]
+    - Closed Issue [Simplify inclusion proof format (haskell-csmt dependency) #60][60]
+
+### Executable cleanup (PV)
+
+- Merged PR [chore: rename executable and remove cardano-cli dump restore #63][63]
+    - Renamed `cardano-utxo-chainsync` → `cardano-utxo`
+    - Renamed `cardano-utxo-csmt-swagger` → `cardano-utxo-swagger`
+    - Removed `cardano-utxo-csmt` executable (obsolete cardano-cli dump restore)
+    - Fixed docker image entrypoint to use correct executable
+    - Fixed CI artifacts to target `.#cardano-utxo`
+    - Removed orphaned tarball artifact upload step from CI
+    - Added `-O0` to all cabal commands in justfile for consistent cache
+    - Closed Issue [Rename executable and remove cardano-cli dump restore #55][55]
+    - Closed Issue [fix: docker image packages wrong executable #59][59]
+
+### Test coverage (PV)
+
+- Merged PR [test: add unit tests for CLI options parser #65][65]
+    - Added Hspec tests for Mithril CLI options parsing
+    - Closed Issue [Add unit tests for Mithril CLI options parser #54][54]
+
+### Bootstrap progress metrics (PV)
+
+- Opened PR [feat: expose bootstrap progress metrics via HTTP API #66][66]
+    - Adds bootstrap phase tracking: Downloading, Counting, Extracting, SyncingHeaders, Synced
+    - Adds extraction progress with current count, total, percentage, and rate
+    - Adds header sync progress with current/target slots
+    - Metrics available via existing `/metrics` endpoint
+    - Work in progress: metricsTracer fold not accumulating events correctly
+
+### New issues (PV)
+
+- Opened Issue [Rename repository and cabal package to cardano-utxo #64][64]
+- Opened Issue [Mithril bootstrap should fail on extraction errors #67][67]
+    - Disk full during extraction silently corrupts state instead of failing
+
 [3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
 [4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
 [6]: https://github.com/paolino/cardano-utxo-csmt/pull/6
@@ -272,3 +316,10 @@
 [58]: https://github.com/paolino/cardano-utxo-csmt/issues/58
 [59]: https://github.com/paolino/cardano-utxo-csmt/issues/59
 [60]: https://github.com/paolino/cardano-utxo-csmt/issues/60
+[61]: https://github.com/paolino/cardano-utxo-csmt/issues/61
+[62]: https://github.com/paolino/cardano-utxo-csmt/pull/62
+[63]: https://github.com/paolino/cardano-utxo-csmt/pull/63
+[64]: https://github.com/paolino/cardano-utxo-csmt/issues/64
+[65]: https://github.com/paolino/cardano-utxo-csmt/pull/65
+[66]: https://github.com/paolino/cardano-utxo-csmt/pull/66
+[67]: https://github.com/paolino/cardano-utxo-csmt/issues/67
