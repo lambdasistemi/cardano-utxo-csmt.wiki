@@ -206,7 +206,10 @@
 - Opened Issue [Use Mithril CLI to verify state snapshot #48][48]
 - Opened Issue [feat: add docker-compose setup for cardano-utxo-csmt #49][49]
 - Opened Issue [Expose extraction and header sync progress via HTTP metrics #51][51]
-- Opened Issue [Implement Ed25519 verification for ancillary-only downloads #52][52]
+- Merged PR [feat: implement Ed25519 verification for ancillary downloads #53][53]
+    - Ed25519 signature verification for Mithril ancillary files without full mithril-client
+    - Avoids downloading 14GB immutable history, only needs ancillary (ledger state)
+    - Closed Issue [Implement Ed25519 verification for ancillary-only downloads #52][52]
 - Opened Issue [Add unit tests for Mithril CLI options parser #54][54]
 - Opened Issue [Rename executable and remove cardano-cli dump restore #55][55]
 
@@ -249,5 +252,6 @@
 [34]: https://github.com/paolino/cardano-utxo-csmt/issues/34
 [51]: https://github.com/paolino/cardano-utxo-csmt/issues/51
 [52]: https://github.com/paolino/cardano-utxo-csmt/issues/52
+[53]: https://github.com/paolino/cardano-utxo-csmt/pull/53
 [54]: https://github.com/paolino/cardano-utxo-csmt/issues/54
 [55]: https://github.com/paolino/cardano-utxo-csmt/issues/55
