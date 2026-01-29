@@ -269,6 +269,28 @@
 - Opened Issue [Mithril bootstrap should fail on extraction errors #67][67]
     - Disk full during extraction silently corrupts state instead of failing
 
+## Wednesday 29th
+
+### Bootstrap progress metrics (PV)
+
+- Merged PR [feat: expose bootstrap progress metrics via HTTP API #66][66]
+    - Bootstrap phase tracking: Downloading, Counting, Extracting, SyncingHeaders, Synced
+    - Extraction progress with current count, total, percentage, and rate
+    - Counting phase progress tracking
+    - Header sync progress with current/target slots
+    - ETA display for extraction progress in H:M:S format
+    - Refactored Metrics module into `Metrics.Types` and `Control.Foldl.Extra`
+    - Unified run script with network parameter (`./run/cardano-utxo.sh <network>`)
+    - Fixed stdout buffering for immediate metrics output
+    - Spun off generic tracer utilities to [contra-tracer-contrib][ctc]
+    - Closed Issue [Expose extraction and header sync progress via HTTP metrics #51][51]
+
+### New issues (PV)
+
+- Opened Issue [Suppress stdout logs when metrics console is active #68][68]
+- Opened Issue [Track Mithril bootstrap completion state #69][69]
+    - Handle interrupted bootstrap on restart
+
 [3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
 [4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
 [6]: https://github.com/paolino/cardano-utxo-csmt/pull/6
@@ -323,3 +345,6 @@
 [65]: https://github.com/paolino/cardano-utxo-csmt/pull/65
 [66]: https://github.com/paolino/cardano-utxo-csmt/pull/66
 [67]: https://github.com/paolino/cardano-utxo-csmt/issues/67
+[68]: https://github.com/paolino/cardano-utxo-csmt/issues/68
+[69]: https://github.com/paolino/cardano-utxo-csmt/issues/69
+[ctc]: https://github.com/paolino/contra-tracer-contrib
