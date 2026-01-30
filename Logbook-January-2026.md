@@ -327,7 +327,11 @@
 ### Documentation (PV)
 
 - Merged PR [docs: add bootstrap time estimates for all networks #80][80]
+    - Add bootstrap time estimates for preview, preprod, mainnet
+    - Based on actual measurements: extraction ~1h for 2.9M UTxOs, header sync ~1.5h
 - Merged PR [docs: remove time estimates for non-mithril sync #81][81]
+    - Remove "Comparison with Full Sync" section
+    - Non-Mithril sync is not recommended, avoid forecasting times for it
 
 ### Fix /ready endpoint (PV)
 
