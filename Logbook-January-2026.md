@@ -347,6 +347,11 @@
     - Fix: safe subtraction returns 0 when `processed >= tip`
     - Closed Issue [chainTipSlot not updating correctly in metrics #83][83]
 
+### Ouroboros network question (PV)
+
+- Opened Issue [ChainSync: MsgRollForward tip slot can be behind header slot][on5297] on ouroboros-network
+    - Asking about observed protocol behavior where `tip.slot < header.slot` in MsgRollForward
+
 ### New issues (PV)
 
 - Opened Issue [refactor: remove hardcoded Mithril URLs, add config file support #70][70] (closed)
@@ -432,3 +437,4 @@
 [83]: https://github.com/paolino/cardano-utxo-csmt/issues/83
 [84]: https://github.com/paolino/cardano-utxo-csmt/pull/84
 [ctc]: https://github.com/paolino/contra-tracer-contrib
+[on5297]: https://github.com/IntersectMBO/ouroboros-network/issues/5297
