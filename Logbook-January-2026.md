@@ -269,7 +269,7 @@
 - Opened Issue [Mithril bootstrap should fail on extraction errors #67][67]
     - Disk full during extraction silently corrupts state instead of failing
 
-## Wednesday 29th
+## Thursday 29th
 
 ### Bootstrap progress metrics (PV)
 
