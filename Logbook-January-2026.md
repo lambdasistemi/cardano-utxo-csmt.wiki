@@ -291,7 +291,7 @@
 - Opened Issue [Track Mithril bootstrap completion state #69][69]
     - Handle interrupted bootstrap on restart
 
-## Thursday 30th
+## Friday 30th
 
 ### Config file support (PV)
 
