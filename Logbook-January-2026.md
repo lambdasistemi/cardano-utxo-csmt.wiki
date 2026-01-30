@@ -322,6 +322,7 @@
 - Merged PR [fix: track incomplete Mithril bootstrap for cleanup on restart #78][78]
     - Track incomplete Mithril bootstrap state in database
     - Clean up partial state on restart before re-bootstrapping
+    - Added docs: document interrupted bootstrap recovery behavior
     - Closed Issue [Track Mithril bootstrap completion state #69][69]
 
 ### Documentation (PV)
@@ -329,9 +330,12 @@
 - Merged PR [docs: add bootstrap time estimates for all networks #80][80]
     - Add bootstrap time estimates for preview, preprod, mainnet
     - Based on actual measurements: extraction ~1h for 2.9M UTxOs, header sync ~1.5h
+    - Added detailed bootstrap design documentation to architecture.md
 - Merged PR [docs: remove time estimates for non-mithril sync #81][81]
     - Remove "Comparison with Full Sync" section
-    - Non-Mithril sync is not recommended, avoid forecasting times for it
+    - Document planned direct chain sync alternative (issue #58)
+    - Added architecture.md: Bootstrapping section with double-buffer design
+    - Added mithril-bootstrap.md: Alternative Direct Chain Sync section
 
 ### Fix /ready endpoint (PV)
 
