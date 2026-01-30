@@ -291,6 +291,63 @@
 - Opened Issue [Track Mithril bootstrap completion state #69][69]
     - Handle interrupted bootstrap on restart
 
+## Thursday 30th
+
+### Config file support (PV)
+
+- Merged PR [feat: add YAML config file support #71][71]
+    - Add `--config-file` option for YAML configuration
+    - All CLI options can now be specified in config file
+    - Closed Issue [refactor: remove hardcoded Mithril URLs, add config file support #70][70]
+
+### Remove PartialHistory type (PV)
+
+- Merged PR [refactor: remove PartialHistory type and always use complete behavior #75][75]
+    - Removed `PartialHistory` type, always use `Complete` behavior
+    - Simplified `newState`, `forwardTip`, `mkUpdate` signatures
+    - Removed dead `Limit` type from Options.hs
+    - Closed Issue [Remove Partial option and ensure run scripts reach network tip #72][72]
+
+### Node connection validation (PV)
+
+- Merged PR [feat: validate node connection before Mithril bootstrap #77][77]
+    - Validate node connection before starting Mithril download
+    - Fail fast if node is unreachable
+    - Closed Issue [Validate node connection before Mithril bootstrap #41][41]
+
+### Bootstrap recovery (PV)
+
+- Merged PR [fix: track incomplete Mithril bootstrap for cleanup on restart #78][78]
+    - Track incomplete Mithril bootstrap state in database
+    - Clean up partial state on restart before re-bootstrapping
+    - Closed Issue [Track Mithril bootstrap completion state #69][69]
+
+### Documentation (PV)
+
+- Merged PR [docs: add bootstrap time estimates for all networks #80][80]
+- Merged PR [docs: remove time estimates for non-mithril sync #81][81]
+
+### Fix /ready endpoint (PV)
+
+- Merged PR [fix: prevent Word64 underflow in slotsBehind calculation #84][84]
+    - `/ready` was returning `false` even when fully synced
+    - `slotsBehind` showed huge underflowed values due to Word64 underflow
+    - Debug tracing revealed ChainSync protocol behavior: `tip` lags `header` by one block
+    - Hypothesis: `tip` represents candidate chain's known tip at message creation
+    - Fix: safe subtraction returns 0 when `processed >= tip`
+    - Closed Issue [chainTipSlot not updating correctly in metrics #83][83]
+
+### New issues (PV)
+
+- Opened Issue [refactor: remove hardcoded Mithril URLs, add config file support #70][70] (closed)
+- Opened Issue [Remove Partial option and ensure run scripts reach network tip #72][72] (closed)
+- Opened Issue [Emit non-ready status during rollback operations #73][73]
+- Opened Issue [Expose metrics in Prometheus format #74][74]
+- Opened Issue [Persist Mithril slot for skip mode on restart #76][76]
+- Opened Issue [Add ETA and rate to header sync progress #79][79]
+- Opened Issue [Remove progress data for completed phases from metrics #82][82]
+- Opened Issue [chainTipSlot not updating correctly in metrics #83][83] (closed)
+
 [3]: https://github.com/paolino/cardano-utxo-csmt/pull/3
 [4]: https://github.com/paolino/cardano-utxo-csmt/issues/4
 [6]: https://github.com/paolino/cardano-utxo-csmt/pull/6
@@ -347,4 +404,19 @@
 [67]: https://github.com/paolino/cardano-utxo-csmt/issues/67
 [68]: https://github.com/paolino/cardano-utxo-csmt/issues/68
 [69]: https://github.com/paolino/cardano-utxo-csmt/issues/69
+[70]: https://github.com/paolino/cardano-utxo-csmt/issues/70
+[71]: https://github.com/paolino/cardano-utxo-csmt/pull/71
+[72]: https://github.com/paolino/cardano-utxo-csmt/issues/72
+[73]: https://github.com/paolino/cardano-utxo-csmt/issues/73
+[74]: https://github.com/paolino/cardano-utxo-csmt/issues/74
+[75]: https://github.com/paolino/cardano-utxo-csmt/pull/75
+[76]: https://github.com/paolino/cardano-utxo-csmt/issues/76
+[77]: https://github.com/paolino/cardano-utxo-csmt/pull/77
+[78]: https://github.com/paolino/cardano-utxo-csmt/pull/78
+[79]: https://github.com/paolino/cardano-utxo-csmt/issues/79
+[80]: https://github.com/paolino/cardano-utxo-csmt/pull/80
+[81]: https://github.com/paolino/cardano-utxo-csmt/pull/81
+[82]: https://github.com/paolino/cardano-utxo-csmt/issues/82
+[83]: https://github.com/paolino/cardano-utxo-csmt/issues/83
+[84]: https://github.com/paolino/cardano-utxo-csmt/pull/84
 [ctc]: https://github.com/paolino/contra-tracer-contrib
