@@ -163,6 +163,8 @@
 
 ### Mithril streaming and bootstrap improvements (PV)
 
+- Merged PR [feat: add Marp presentation slides for light clients #29][29]
+- Merged PR [feat: Mithril integration improvements and CLI simplification #30][30]
 - Opened Issue [Mithril bootstrap: scan headers to find block hash for checkpoint #32][32]
 - Done Issue [Stream UTxOs from HTTP to disk during Mithril extraction #33][33]
 - Done Issue [--mithril-bootstrap-only should imply --mithril-bootstrap #35][35]
@@ -368,6 +370,8 @@
 [25]: https://github.com/paolino/cardano-utxo-csmt/pull/25
 [27]: https://github.com/paolino/cardano-utxo-csmt/pull/27
 [28]: https://github.com/paolino/cardano-utxo-csmt/pull/28
+[29]: https://github.com/paolino/cardano-utxo-csmt/pull/29
+[30]: https://github.com/paolino/cardano-utxo-csmt/pull/30
 [32]: https://github.com/paolino/cardano-utxo-csmt/issues/32
 [33]: https://github.com/paolino/cardano-utxo-csmt/issues/33
 [35]: https://github.com/paolino/cardano-utxo-csmt/issues/35
