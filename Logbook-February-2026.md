@@ -30,3 +30,15 @@ Issue: [#73][i73]
 [i93]: https://github.com/paolino/cardano-utxo-csmt/issues/93
 [i94]: https://github.com/paolino/cardano-utxo-csmt/issues/94
 [i97]: https://github.com/paolino/cardano-utxo-csmt/issues/97
+
+## Friday 20th
+
+### Sub-library visibility (PV)
+
+Issue: [#99][i99]
+
+- Merged [fix: add visibility: public to all sub-libraries #98][98] — added thin main library for haskell.nix compatibility
+- Opened [#99][i99] — flaky test: by-address query uses address in generator range
+
+[98]: https://github.com/paolino/cardano-utxo-csmt/pull/98
+[i99]: https://github.com/paolino/cardano-utxo-csmt/issues/99
