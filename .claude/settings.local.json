@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit:*)",
+      "Bash(git -C /code/cardano-utxo-csmt.wiki commit -m \"$\\(cat <<''EOF''\ndocs: add logbook entries for Jan 24-25\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git -C /code/rocksdb-kv-transactions.wiki commit -m \"$\\(cat <<''EOF''\nInitial wiki setup with January 2026 logbook\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  }
+}
