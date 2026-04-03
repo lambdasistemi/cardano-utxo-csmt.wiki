@@ -1,0 +1,37 @@
+# Logbook — April 2026
+
+## Wednesday 1st
+
+### Restoration mode (PV)
+
+Issue: [#205][i205]
+
+- Merged [restoration mode with chain-follower checkpoint #206][206] — closed [#205][i205]
+- Merged [SyncPhase from Runner state + slot distance, wire tracing, bump deps #208][208] — closed [#207][i207]
+
+## Thursday 2nd
+
+### Fixes and CI (PV)
+
+Issue: [#210][i210]
+
+- Merged [fix: SyncPhase, merkle root query, and metrics rendering #214][214] — closed [#210][i210]
+- Merged [Update GitHub Actions to Node.js 24 #215][215]
+
+## Friday 3rd
+
+### E2E crash recovery (PV)
+
+Issue: [#216][i216]
+
+- Merged [E2E crash recovery with deterministic chain #217][217] — closed [#216][i216]
+
+[214]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/214
+[215]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/215
+[206]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/206
+[208]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/208
+[217]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/217
+[i205]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/205
+[i207]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/207
+[i210]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/210
+[i216]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/216
