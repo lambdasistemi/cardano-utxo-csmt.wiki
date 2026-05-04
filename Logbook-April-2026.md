@@ -34,4 +34,36 @@ Issue: [#216][i216]
 [i205]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/205
 [i207]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/207
 [i210]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/210
+## Saturday 4th
+
+### Pin sweep (PV)
+
+Bumped haskell-mts to `a37b352` and adapted to the API changes. Verified all inclusion
+and exclusion proofs hold under crash recovery. Fixed the cardano-node-clients pin to
+point at a main commit.
+
+## Monday 6th
+
+### killDuring + cleanup (PV)
+
+Adopted `killDuring` from cardano-node-clients [#222][222], removed the unused
+`RollbackPoints` column [#223][223].
+
+## Tuesday 7th
+
+### Proof-format breaking change (PV)
+
+Adapted to haskell-mts removing `proofRootHash` from the inclusion proof — verifier now
+computes its own root from the proof, refusing to trust an advertised one. Replaced
+`merkleRoot` in proof responses with a chain point: callers can match the proof against
+their own computed root and a chain anchor instead of receiving a server-blessed root.
+
+## Thursday 23rd
+
+### haskell-mts main bump (PV)
+
+Bumped haskell-mts to main HEAD to pick up the `csmt-core` extraction.
+
+[222]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/222
+[223]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/223
 [i216]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/216
