@@ -62,8 +62,15 @@ their own computed root and a chain anchor instead of receiving a server-blessed
 
 ### haskell-mts main bump (PV)
 
-Bumped haskell-mts to main HEAD to pick up the `csmt-core` extraction.
+- Opened [chore: bump haskell-mts to main HEAD (csmt-core extraction) #232][232]
+
+## Friday 24th
+
+### haskell-mts main bump (PV)
+
+- Merged [chore: bump haskell-mts to main HEAD (csmt-core extraction) #232][232]
 
 [222]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/222
 [223]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/223
+[232]: https://github.com/lambdasistemi/cardano-utxo-csmt/pull/232
 [i216]: https://github.com/lambdasistemi/cardano-utxo-csmt/issues/216
